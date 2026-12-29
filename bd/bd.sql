@@ -1,0 +1,23 @@
+CREATE DATABASE IF NOT EXISTS heladeria;
+USE heladeria;
+
+CREATE TABLE IF NOT EXISTS helados(
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  nombre VARCHAR(80) NOT NULL,
+  sabor VARCHAR(30) NOT NULL,
+  presentacion VARCHAR(20),
+  precio DECIMAL(10,2) NOT NULL,
+  stock INT NOT NULL DEFAULT 0,
+  imagen VARCHAR(80) NOT NULL,
+  disponible BOOLEAN NOT NULL DEFAULT TRUE,
+  registro_helado TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS administradores(
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  usuario VARCHAR(40) NOT NULL UNIQUE,
+  clave VARCHAR(255) NOT NULL
+);
+
+-- Usuario: admin | Clave: admin123
+INSERT INTO administradores(usuario, clave) VALUES ('admin', 'scrypt:32768:8:1$jbbEqqW4pliwCBhO$10efa48984ec3b855eedf00938451bcc284537970dd24457a61b2a073df950a97073bf21abd0a11e31a0b51a8618ed081d0b4f706f4fd00549417c725fc7abe0');

@@ -1,0 +1,27 @@
+{% extends 'base/layout.html' %}
+{% block content %}
+<h2>Gestión de Helados</h2>
+<a href="/crear" class="btn btn-primary mb-3">Nuevo Helado</a>
+<div class="row g-4">
+  {% for h in heladitos %}
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="card w-100 h-100">
+      <img class="card-img-top" style="height: 220px; object-fit: cover;"
+           src="{{ url_for('static', filename='upload/' ~ h.imagen) }}" alt="{{ h.nombre }}">
+      <div class="card-body">
+        <h5 class="card-title">{{ h.nombre }}</h5>
+        <p class="card-text">{{ h.sabor }}</p>
+        <p class="card-text">{{ h.presentacion }} | ${{ h.precio }}</p>
+        <p class="card-text">Stock: {{ h.stock }} |
+          {% if h.disponible %}<span class="badge bg-success">Disponible</span>
+          {% else %}<span class="badge bg-secondary">No disponible</span>{% endif %}</p>
+        <a href="/editar/{{ h.id }}" class="btn btn-primary btn-sm"><i class="fa-solid fa-pencil"></i></a>
+        <a href="/eliminar/{{ h.id }}" class="btn btn-danger btn-eliminar btn-sm"><i class="fa-solid fa-trash"></i></a>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <p>No hay helados registrados.</p>
+  {% endfor %}
+</div>
+{% endblock %}

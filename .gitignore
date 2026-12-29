@@ -1,0 +1,4 @@
+dependencias/
+__pycache__/
+static/upload/*
+!static/upload/.gitkeep
